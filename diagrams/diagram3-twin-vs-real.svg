@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 430" font-family="Helvetica, Arial, sans-serif">
+  <rect x="0" y="0" width="1120" height="430" fill="#ffffff"/>
+  <text x="560" y="42" text-anchor="middle" font-size="24" font-weight="bold" fill="#111827">The twin replicates the observable surface — and nothing else</text>
+
+  <rect x="40" y="80" width="500" height="290" rx="12" fill="#ecfdf5" stroke="#059669" stroke-width="2"/>
+  <text x="70" y="118" font-size="17" font-weight="bold" fill="#065f46">REPLICATED — what a defender can observe</text>
+  <g font-size="15" fill="#111827">
+    <text x="70" y="160">✓  the operator console: layout, panels, vocabulary</text>
+    <text x="70" y="196">✓  the session flow: intents, workers, planner, chat</text>
+    <text x="70" y="232">✓  agent cadence: pauses, sequencing, pacing</text>
+    <text x="70" y="268">✓  findings, approvals and the human-in-the-loop gates</text>
+    <text x="70" y="304">✓  the shape of a run, start to report</text>
+    <text x="70" y="340">✓  a surface a proposed module can be test-fit against</text>
+  </g>
+
+  <rect x="580" y="80" width="500" height="290" rx="12" fill="#fef2f2" stroke="#dc2626" stroke-width="2"/>
+  <text x="610" y="118" font-size="17" font-weight="bold" fill="#991b1b">ABSENT — by design, permanently</text>
+  <g font-size="15" fill="#111827">
+    <text x="610" y="160">✗  no exploit engine</text>
+    <text x="610" y="196">✗  no real security tools are run</text>
+    <text x="610" y="232">✗  no network traffic leaves the page</text>
+    <text x="610" y="268">✗  no live targets — the estate is fictional</text>
+    <text x="610" y="304">✗  no credentials, no payloads, no scanning</text>
+    <text x="610" y="340">✗  nothing to point at a real system</text>
+  </g>
+
+  <text x="560" y="405" text-anchor="middle" font-size="13.5" fill="#6b7280">A defender only ever sees the left column. That is why the left column is the one worth rehearsing against.</text>
+</svg>
