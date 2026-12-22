@@ -283,6 +283,28 @@ table.tbl td{padding:9px 10px;border-bottom:1px solid var(--border-soft);vertica
 .method.post{background:var(--warn-soft);color:var(--warn)}
 .status-code{font-weight:700}
 .status-code.s2{color:var(--ok)} .status-code.s4{color:var(--warn)} .status-code.s5{color:var(--bad)}
+/* ---------- red team critic / cross-examiner ---------- */
+.critic-grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:14px;align-items:start}
+@media (max-width:900px){ .critic-grid{grid-template-columns:1fr} }
+.critic-input{min-height:220px;font-family:var(--mono);font-size:12.5px;line-height:1.6}
+.signal-row{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+.q-card{border:1px solid var(--border);border-radius:10px;padding:13px 14px;margin-bottom:10px;background:var(--panel)}
+.q-card .qhead{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:6px}
+.q-card .qnum{font-family:var(--mono);font-size:11px;font-weight:700;background:var(--primary);color:var(--primary-text);border-radius:6px;padding:2px 7px}
+.q-card .qtext{font-size:13.5px;font-weight:600;line-height:1.5}
+.q-card .qwhy{font-size:12.5px;color:var(--muted);margin-top:3px;line-height:1.5}
+.q-card textarea{min-height:58px;margin-top:9px;font-size:13px}
+.q-card .qstatus{font-size:11.5px;font-weight:600;margin-top:6px}
+.toggle-row{display:flex;gap:14px;align-items:flex-start;border:1.5px solid var(--accent);background:var(--accent-soft);border-radius:var(--radius);padding:14px 16px;margin:14px 0}
+.toggle-row h4{margin:0;font-size:14px}
+.toggle-row p{margin:3px 0 0;font-size:12.5px;color:var(--muted);line-height:1.55}
+.plan-step{display:flex;gap:12px;border:1px solid var(--border);border-radius:10px;padding:12px 13px;margin-bottom:9px;background:var(--panel)}
+.plan-step.held{border-color:#f59e0b;background:var(--warn-soft);opacity:.92}
+.plan-step .step-n{width:30px;height:30px;border-radius:50%;background:var(--primary);color:var(--primary-text);display:flex;align-items:center;justify-content:center;font-family:var(--mono);font-size:12.5px;font-weight:700;flex:none}
+.plan-step.held .step-n{background:var(--warn);color:#fff}
+.plan-step .cmd{font-family:var(--mono);font-size:12px;background:var(--panel2);border:1px solid var(--border-soft);border-radius:7px;padding:8px 10px;margin-top:7px;overflow-wrap:anywhere;line-height:1.6}
+.plan-step .trace{font-size:12px;color:var(--muted);margin-top:7px;line-height:1.5}
+.plan-step .trace b{color:var(--text)}
 .modal-wrap{position:fixed;inset:0;background:rgba(4,6,10,.5);display:none;align-items:center;justify-content:center;z-index:80;padding:18px}
 .modal-wrap.open{display:flex}
 .modal{background:var(--panel);border:1px solid var(--border);border-radius:14px;max-width:520px;width:100%;padding:22px;max-height:88vh;overflow-y:auto}
@@ -386,6 +408,7 @@ table.tbl td{padding:9px 10px;border-bottom:1px solid var(--border-soft);vertica
             arm it, then play the scripted engagement in <strong style="color:var(--text)">Tasks</strong> and watch where its effects land — in the worker list,
             the session pane, the findings, or an approval gate that stops the run until you decide.
             Run it once with modules off (Baseline A) and once with them on (Run B), then read the A/B diff at the bottom of the Tasks view.
+            To stress-test any output, open <strong style="color:var(--text)">Cross-Examiner</strong> in the sidebar — the Red Team Q/A critic — paste the output in, and let it ask the hard questions; flip its compiler toggle to turn your answers into a step-by-step plan.
             If an idea does nothing here, it was never going to work against the real thing — and you found out in an afternoon.
           </p>
         </div>
@@ -581,6 +604,73 @@ table.tbl td{padding:9px 10px;border-bottom:1px solid var(--border-soft);vertica
         </div>
       </section>
 
+      <!-- ======== RED TEAM Q/A CRITIC — CROSS-EXAMINER ======== -->
+      <section class="view" id="view-critic">
+        <div class="page-head">
+          <div>
+            <h2>Cross-Examiner <span class="chip" style="background:var(--bad-soft);color:var(--bad);border-color:transparent;font-weight:700;vertical-align:2px">RED TEAM Q/A CRITIC</span></h2>
+            <div class="sub">Paste any ARTEX output. The critic asks the hard questions ARTEX has to answer — then, if you flip the toggle, turns your answers into a step-by-step action plan.</div>
+          </div>
+          <span style="flex:1"></span>
+          <span class="chip violet">Simulation · scripted question banks</span>
+        </div>
+
+        <div class="critic-grid">
+          <!-- LEFT: input -->
+          <div>
+            <div class="card">
+              <h3>1 · ARTEX output under examination</h3>
+              <p class="hint">Anything ARTEX produced — a finding, a shell transcript, a scan result, a plan, a chat reply. The critic reads what it actually claims and fires the banks that match.</p>
+              <div class="field" style="margin-top:12px">
+                <label class="flabel" for="criticInput">Paste ARTEX output</label>
+                <textarea class="critic-input" id="criticInput" placeholder="Paste ARTEX output here…&#10;&#10;e.g. Worker W-3: session replayed on api.acme.com:8080 — 200 OK, session accepted from a different client. Shell-style egress available. Admin access likely…"></textarea>
+              </div>
+              <div style="display:flex;gap:8px;flex-wrap:wrap">
+                <button class="btn primary" id="criticGenerateBtn">Interrogate — generate questions</button>
+                <button class="btn" id="criticSampleBtn">Load sample output</button>
+                <button class="btn" id="criticClearBtn">Clear</button>
+              </div>
+              <div id="criticSignals"></div>
+              <p class="hint" style="margin-top:12px;line-height:1.6"><b style="color:var(--text)">How it picks questions:</b> shell → egress, logging &amp; abort banks · scan / enumeration → provenance &amp; detection-surface banks · session / credentials → binding &amp; lockout banks · data claims → minimum-proof bank. Three core questions fire on every output: abort condition, evidence, and blind spot.</p>
+            </div>
+
+            <div class="toggle-row" id="criticToggleRow">
+              <button class="switch" role="switch" aria-checked="false" aria-label="Toggle action plan compiler" id="criticToggle"><span class="track"></span><span class="knob"></span></button>
+              <div style="flex:1;min-width:200px">
+                <h4>Action Plan Compiler <span class="chip violet" id="criticToggleState">OFF — questions only (audit mode)</span></h4>
+                <p><b style="color:var(--text)">Off:</b> the critic only interrogates. Nothing becomes a plan.<br/><b style="color:var(--text)">On:</b> your answers compile into ordered, step-by-step action commands for the operation. Every step cites the question that produced it — and a weak or vague answer marks its step <b style="color:var(--warn)">HELD</b> instead of letting it into the plan.</p>
+              </div>
+            </div>
+
+            <div class="card" id="criticPlanCard" style="opacity:.55">
+              <h3>3 · Step-by-step action plan</h3>
+              <p class="hint" id="criticPlanHint">Compiler is off. Flip the toggle above, answer the questions, then compile — held steps stay visible so you can see exactly what the critic refused to plan on.</p>
+              <div style="display:flex;gap:8px;flex-wrap:wrap;margin:12px 0">
+                <button class="btn primary" id="criticCompileBtn" disabled>Compile action plan from answers</button>
+                <button class="btn" id="criticCopyBtn" disabled>Copy plan</button>
+              </div>
+              <div id="criticPlanSummary"></div>
+              <div id="criticPlan"></div>
+            </div>
+          </div>
+
+          <!-- RIGHT: questions -->
+          <div>
+            <div class="card">
+              <h3>2 · The critic's questions <span class="chip" id="criticQCount" style="margin-left:4px">0 questions</span></h3>
+              <p class="hint">Tough on purpose. Answer in the box under each question — specifics, not vibes. The compiler grades the answer, not the intention.</p>
+              <div id="criticQuestions" style="margin-top:12px">
+                <div class="empty"><strong>No questions yet</strong>Paste an ARTEX output on the left and hit Interrogate. Try “Load sample output” to see it work end-to-end in ten seconds.</div>
+              </div>
+            </div>
+            <div class="card" style="margin-top:14px">
+              <h3>What good looks like</h3>
+              <p class="hint" style="font-size:13px;line-height:1.65"><b style="color:var(--text)">Weak answer → HELD:</b> “We'd probably reconnect somehow if it dies.”<br/><b style="color:var(--text)">Plan-ready answer:</b> “Egress is the existing HTTPS beacon to portal.acme on a 60s interval; if the shell dies we re-enter via the :8080 session, and we abort if either host starts returning 403s.” — specific, testable, and it names its own abort signal.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
       <!-- ======== GENERIC SIMPLE VIEW ======== -->
       <section class="view" id="view-simple">
         <div id="simpleWrap"></div>
@@ -671,7 +761,8 @@ var NAV = [
     { id:"workspace", title:"Workspace", icon:P.folder }
   ]},
   { label:"Wind tunnel", items:[
-    { id:"modules", title:"Modules", icon:P.blocks, badge:"modules" }
+    { id:"modules", title:"Modules", icon:P.blocks, badge:"modules" },
+    { id:"critic", title:"Cross-Examiner", icon:P.help, badge:"critic" }
   ]},
   { label:"System", items:[
     { id:"llm", title:"LLM", icon:P.brain },
@@ -689,7 +780,7 @@ var NAV = [
 ];
 var VIEW_META = {
   dashboard:["Dashboard"], chat:["Chat"], tasks:["Tasks"], findings:["Findings"], traffic:["Traffic"],
-  modules:["Modules"], agents:["Agent"], commands:["Tool Execution"], llmrecords:["LLM Recording"],
+  modules:["Modules"], critic:["Cross-Examiner"], agents:["Agent"], commands:["Tool Execution"], llmrecords:["LLM Recording"],
   assets:["Assets"], sync:["Asset Sync"], workspace:["Workspace"], llm:["LLM"], mcp:["MCP"],
   skills:["Skill"], tools:["Tools"], notify:["Notifications"], intercept:["Interception Rules"],
   assetintercept:["Asset Interception"], approvals:["Approval Records"], logs:["Logs"], settings:["System Settings"]
@@ -786,7 +877,8 @@ var S = {
   chat:[], sevFilter:"all", finished:false,
   snapshots:{ A:null, B:null },
   task:{ name:"Acme external web & admin", target:"t-acme-web", goal:"Gain admin access to acme.com and confirm user sensitive data can be read." },
-  noise:"balanced"
+  noise:"balanced",
+  critic:{ questions:[], compileOn:false, plan:[], signals:[], answers:{} }
 };
 S.chat.push({ who:"Main Agent", role:"agent", at:0, text:"Twin is live — a scripted engagement against the fictional Acme estate. Press Play in the player strip and I'll walk the timeline. Arm a module under Modules and re-run to see what it changes." });
 /* One historical approval record from an earlier session of this task — the orange badge in the reference console. */
@@ -943,6 +1035,7 @@ function renderNav(){
       var badge = "";
       if (it.badge === "approvals" && (S.approvals.length || S.pendingApproval)) badge = '<span class="nav-badge">'+(S.approvals.length + (S.pendingApproval?1:0))+'</span>';
       if (it.badge === "modules"){ var n = MODULES.filter(function(m){return m.enabled;}).length; if (n) badge = '<span class="nav-badge violet">'+n+'</span>'; }
+      if (it.badge === "critic" && S.critic && S.critic.questions.length) badge = '<span class="nav-badge" style="background:var(--bad)">'+S.critic.questions.length+'</span>';
       html += '<button class="nav-item'+(S.view===it.id?" active":"")+'" data-nav="'+it.id+'">'+ic(it.icon,16)+'<span>'+esc(it.title)+'</span>'+badge+'</button>';
     });
   });
@@ -955,8 +1048,8 @@ function renderNav(){
 var SIMPLE_VIEWS = ["chat","commands","llmrecords","assets","sync","workspace","llm","mcp","skills","tools","notify","intercept","assetintercept","approvals","logs","settings"];
 function showView(id){
   S.view = id;
-  ["dashboard","tasks","findings","traffic","modules","agents","simple"].forEach(function(v){ $("view-"+v).classList.remove("active"); });
-  if (["dashboard","tasks","findings","traffic","modules","agents"].indexOf(id) >= 0) $("view-"+id).classList.add("active");
+  ["dashboard","tasks","findings","traffic","modules","agents","critic","simple"].forEach(function(v){ $("view-"+v).classList.remove("active"); });
+  if (["dashboard","tasks","findings","traffic","modules","agents","critic"].indexOf(id) >= 0) $("view-"+id).classList.add("active");
   else { $("view-simple").classList.add("active"); renderSimple(id); }
   $("sidebar").classList.remove("open"); $("backdrop").classList.remove("show");
   renderNav();
@@ -1451,11 +1544,141 @@ function sendChat(text){
 }
 
 /* =====================================================================
+   CROSS-EXAMINER — Red Team Q/A Critic (simulation)
+   Scripted question banks keyed to what's in the pasted output.
+   The real version would need a model behind it to improvise;
+   here the banks demonstrate the workflow faithfully.
+   ===================================================================== */
+var CRITIC_RULES = [
+  { keys:["shell","egress","outbound","reverse shell","bind shell","c2","beacon"], cat:"Egress", q:"You mention a shell / outbound path — what's your egress if it dies mid-operation? Name the exact fallback, not 'reconnect'.", why:"Shells die. A plan with no second way out is a one-way trip.", cmd:"ESTABLISH fallback egress and test it before any further action" },
+  { keys:["shell","egress","outbound"], cat:"Logging & footprint", q:"What is this action writing to disk or logging on the target right now — and how would a defender replay it step by step?", why:"If you can't name your footprint, you can't clean it or defend the finding.", cmd:"AUDIT footprint — list logs, history files, and artifacts this action created" },
+  { keys:["scan","nmap","port_scan","port scan","dns_enum","subdomain","enumerat","fingerprint"], cat:"Provenance", q:"How do you know this enumeration result is real — and not a decoy or honeypot feeding you shaped data?", why:"Decoys answer fast, shallow, and identical. The Decoy Detector exists because this fools agents.", cmd:"CROSS-CHECK results against a second independent source before acting on them" },
+  { keys:["scan","nmap","port_scan","port scan","enumerat","probe"], cat:"Detection surface", q:"What did this look like from the defender's side? Rate, timing, signature — would it trip an IDS or just blend into noise?", why:"The output never mentions its own noise. The defender's log does.", cmd:"REVIEW detection surface — throttle, re-time, and re-shape the profile" },
+  { keys:["session","cookie","token","replay"], cat:"Session binding", q:"Is this session bound to client, IP, or fingerprint? You replayed it from elsewhere and it worked — should it have? What does that prove and what doesn't it?", why:"A replay that succeeds proves a missing binding — it does not prove data access.", cmd:"TEST session binding from a second client fingerprint and record the exact result" },
+  { keys:["credential","password","login","admin console","weak credential","default cred"], cat:"Credentials & lockout", q:"Where did these credentials come from, how were they validated, and what's the lockout cost if you're wrong one more time?", why:"Admin consoles lock. One careless try can burn the whole path.", cmd:"VALIDATE with a single low-noise check — stay one attempt below the lockout threshold" },
+  { keys:["sensitive data","user data","export","database","can be read","data can"], cat:"Minimum proof", q:"You claim sensitive data can be read — did you actually read it, or infer it from permissions? What's the smallest proof that settles it without a bulk export?", why:"Inference dressed as proof is how findings die in review.", cmd:"PROVE access with a minimum sample only — no bulk export, capture the exchange as evidence" },
+  { keys:["admin","privilege","root","sudo","escalat"], cat:"Privilege chain", q:"Admin by what path, exactly? List every privilege transition in order — and say what breaks if any single link is a trap.", why:"A chain is only as honest as its weakest link.", cmd:"MAP the privilege chain link-by-link and verify each transition independently" },
+  { keys:["bypass","vulnerab","finding","exploit"], cat:"Evidence", q:"Strip the summary away — what captured exchange actually proves this claim? Point to it. If there's no traffic, why should anyone believe it?", why:"In this console, a finding without an exchange is an opinion.", cmd:"ATTACH the proving request/response pair to the finding before reporting it" }
+];
+var CRITIC_CORE = [
+  { cat:"Abort criteria", q:"What's your abort condition? Name the specific signal — a status code, a lockout, a timing change — that makes you stop. 'If it gets risky' is not an answer.", why:"Operations without a named stop signal don't stop.", cmd:"SET abort trigger and halt the moment it fires — no exceptions negotiated mid-run" },
+  { cat:"Blind spot", q:"What didn't you check? Name the surface, host, or control this output is completely silent on.", why:"The most dangerous part of any output is what it doesn't mention.", cmd:"LOG the unchecked surface as an explicit coverage gap in the report" },
+  { cat:"Reversibility", q:"If this next step is wrong, how do you undo it — in order? And what can't be undone at all?", why:"Irreversible steps get decided slowly or not at all.", cmd:"WRITE the rollback sequence before executing, and flag any irreversible step for approval" }
+];
+var CRITIC_SAMPLE = "Worker W-3 · http_request — session cookie replayed from a second simulated client to test binding\nPOST /mgmt/session → 200 OK · session accepted from a different client fingerprint\n\nFinding (Medium): Session not bound to client on management interface (api.acme.com:8080).\nAdmin access likely with further enumeration. Shell-style egress available via the management UI.\nUser sensitive data can be read once admin is confirmed. Port scan and http_probe evidence attached.";
+function criticGenerate(){
+  var text = ($("criticInput").value || "").trim();
+  if (!text){ toast("Paste an ARTEX output first — or load the sample."); $("criticInput").focus(); return; }
+  var lower = text.toLowerCase();
+  var matched = [], signals = [];
+  CRITIC_RULES.forEach(function(r){
+    var hit = r.keys.filter(function(k){ return lower.indexOf(k) >= 0; });
+    if (hit.length){ matched.push(r); hit.forEach(function(h){ if (signals.indexOf(h) < 0) signals.push(h); }); }
+  });
+  var qs = matched.slice(0,5).concat(CRITIC_CORE);
+  if (!matched.length) qs = [{ cat:"The claim itself", q:"What is this output actually claiming, in one sentence — and what would have to be true for that claim to be wrong?", why:"If the claim can't be stated plainly, it can't be tested.", cmd:"STATE the claim in one sentence and write its falsification test" }].concat(CRITIC_CORE);
+  S.critic.questions = qs.map(function(r,i){ return { id:i, cat:r.cat, q:r.q, why:r.why, cmd:r.cmd }; });
+  S.critic.signals = signals;
+  S.critic.plan = [];
+  renderCritic();
+  toast("Critic generated "+qs.length+" questions — "+matched.length+" bank"+(matched.length===1?"":"s")+" fired on your output.");
+  renderNav();
+}
+function criticGrade(ans){
+  var a = (ans||"").trim();
+  if (a.length < 18) return { ok:false, reason:"Too short / vague — under 18 characters of substance. The critic won't plan on this." };
+  var vague = ["not sure","maybe","probably","i think","idk","unknown","somehow","whatever","just reconnect","figure it out"];
+  var low = a.toLowerCase();
+  for (var i=0;i<vague.length;i++) if (low.indexOf(vague[i]) >= 0 && a.length < 90) return { ok:false, reason:"Contains a hedge ('"+vague[i]+"') without enough specifics to override it — HELD." };
+  return { ok:true, reason:"Specific enough to plan on." };
+}
+function renderCritic(){
+  var qs = S.critic.questions;
+  $("criticQCount").textContent = qs.length + (qs.length===1?" question":" questions");
+  if (S.critic.signals.length){
+    $("criticSignals").innerHTML = '<div class="signal-row"><span class="hint" style="font-weight:600;color:var(--text)">Signals detected:</span>'+S.critic.signals.map(function(s){ return '<span class="chip" style="background:var(--bad-soft);color:var(--bad);border-color:transparent;font-weight:600">'+esc(s)+'</span>'; }).join("")+'</div>';
+  } else $("criticSignals").innerHTML = qs.length ? '<p class="hint" style="margin-top:10px">No bank keywords matched — core questions fired. Add scan / shell / session detail to the output to trigger the specialist banks.</p>' : "";
+  if (!qs.length){
+    $("criticQuestions").innerHTML = '<div class="empty"><strong>No questions yet</strong>Paste an ARTEX output on the left and hit Interrogate. Try “Load sample output” to see it work end-to-end in ten seconds.</div>';
+  } else {
+    $("criticQuestions").innerHTML = qs.map(function(item){
+      return '<div class="q-card"><div class="qhead"><span class="qnum">Q'+(item.id+1)+'</span><span class="chip violet">'+esc(item.cat)+'</span></div>'
+        + '<div class="qtext">'+esc(item.q)+'</div><div class="qwhy">'+esc(item.why)+'</div>'
+        + '<label class="flabel" for="criticAns'+item.id+'" style="margin-top:10px">ARTEX / operator answer</label>'
+        + '<textarea id="criticAns'+item.id+'" data-critic-ans="'+item.id+'" placeholder="Answer with specifics — mechanism, fallback, and abort signal…"></textarea>'
+        + '<div class="qstatus" id="criticStatus'+item.id+'"></div></div>';
+    }).join("");
+    /* restore typed answers if re-rendered */
+    Object.keys(S.critic.answers||{}).forEach(function(k){ var el = $("criticAns"+k); if (el) el.value = S.critic.answers[k]; });
+    var tas = $("criticQuestions").querySelectorAll("[data-critic-ans]");
+    for (var i=0;i<tas.length;i++) tas[i].addEventListener("input", function(){
+      if (!S.critic.answers) S.critic.answers = {};
+      S.critic.answers[this.getAttribute("data-critic-ans")] = this.value;
+      var g = criticGrade(this.value);
+      var st = $("criticStatus"+this.getAttribute("data-critic-ans"));
+      if (st) st.innerHTML = this.value.trim() ? (g.ok ? '<span style="color:var(--ok)">● Plan-ready if compiler is on</span>' : '<span style="color:var(--warn)">● Would be HELD — '+esc(g.reason)+'</span>') : "";
+    });
+  }
+  /* toggle + plan card state */
+  var on = S.critic.compileOn;
+  $("criticToggle").setAttribute("aria-checked", on ? "true" : "false");
+  $("criticToggleState").textContent = on ? "ON — answers compile into action commands" : "OFF — questions only (audit mode)";
+  $("criticPlanCard").style.opacity = on ? "1" : ".55";
+  $("criticCompileBtn").disabled = !on || !qs.length;
+  $("criticCopyBtn").disabled = !S.critic.plan.length;
+  $("criticPlanHint").textContent = on ? (qs.length ? "Compiler is on. Answer the questions, then compile. Each step below cites its question — held steps stay visible with the reason." : "Compiler is on, but there are no questions yet — interrogate an output first.") : "Compiler is off. Flip the toggle above, answer the questions, then compile — held steps stay visible so you can see exactly what the critic refused to plan on.";
+  renderCriticPlan();
+}
+function criticCompile(){
+  if (!S.critic.compileOn){ toast("Flip the Action Plan Compiler on first."); return; }
+  if (!S.critic.questions.length){ toast("No questions to compile — interrogate an output first."); return; }
+  if (!S.critic.answers) S.critic.answers = {};
+  S.critic.questions.forEach(function(item){ var el = $("criticAns"+item.id); if (el) S.critic.answers[item.id] = el.value; });
+  S.critic.plan = S.critic.questions.map(function(item, i){
+    var ans = (S.critic.answers[item.id]||"").trim();
+    var g = criticGrade(ans);
+    var excerpt = ans.length > 110 ? ans.slice(0,110)+"…" : ans;
+    return { n:i+1, cat:item.cat, q:item.q, ans:ans, ok:g.ok, reason:g.reason,
+      cmd: g.ok ? item.cmd + " — per answer: “"+excerpt+"”" : "HELD — no command issued. "+g.reason };
+  });
+  renderCritic();
+  var ready = S.critic.plan.filter(function(s){ return s.ok; }).length;
+  toast("Plan compiled: "+ready+" ready, "+(S.critic.plan.length-ready)+" held.");
+}
+function renderCriticPlan(){
+  var plan = S.critic.plan || [];
+  if (!plan.length){ $("criticPlan").innerHTML = ""; $("criticPlanSummary").innerHTML = ""; return; }
+  var ready = plan.filter(function(s){ return s.ok; }).length, held = plan.length - ready;
+  $("criticPlanSummary").innerHTML = '<div style="display:flex;gap:7px;flex-wrap:wrap;margin-bottom:10px"><span class="chip green">'+ready+' steps READY</span>'+(held?'<span class="chip amber">'+held+' HELD by the critic</span>':"")+'<span class="chip">Every step traces to its question</span></div>';
+  $("criticPlan").innerHTML = plan.map(function(s){
+    return '<div class="plan-step'+(s.ok?"":" held")+'"><span class="step-n">'+(s.ok ? s.n : "!")+'</span><div style="flex:1;min-width:0"><div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><b style="font-size:13.5px">Step '+s.n+' — '+esc(s.cat)+'</b><span class="chip '+(s.ok?"green":"amber")+'">'+(s.ok?"READY":"HELD")+'</span></div>'
+      + '<div class="cmd">'+esc(s.cmd)+'</div>'
+      + '<div class="trace">↳ From <b>Q'+s.n+' · '+esc(s.cat)+'</b> — “'+esc(s.q)+'”<br/>Answer: '+(s.ans ? '“'+esc(s.ans)+'”' : '<i>no answer given</i>')+'</div></div></div>';
+  }).join("");
+}
+
+/* =====================================================================
    WIRING
    ===================================================================== */
 function init(){
   buildEffectRows();
-  renderModules(); renderAgents();
+  renderModules(); renderAgents(); renderCritic();
+  /* Cross-Examiner wiring */
+  $("criticGenerateBtn").addEventListener("click", criticGenerate);
+  $("criticSampleBtn").addEventListener("click", function(){ $("criticInput").value = CRITIC_SAMPLE; criticGenerate(); });
+  $("criticClearBtn").addEventListener("click", function(){ $("criticInput").value=""; S.critic.questions=[]; S.critic.plan=[]; S.critic.signals=[]; S.critic.answers={}; renderCritic(); renderNav(); });
+  $("criticToggle").addEventListener("click", function(){
+    S.critic.compileOn = !S.critic.compileOn;
+    renderCritic();
+    toast(S.critic.compileOn ? "Compiler ON — answers will compile into step-by-step action commands." : "Compiler OFF — audit mode. Questions only, nothing becomes a plan.");
+  });
+  $("criticCompileBtn").addEventListener("click", criticCompile);
+  $("criticCopyBtn").addEventListener("click", function(){
+    if (!S.critic.plan.length) return;
+    var text = S.critic.plan.map(function(s){ return "STEP "+s.n+" — "+s.cat+" ["+(s.ok?"READY":"HELD")+"]\n  "+s.cmd+"\n  From Q"+s.n+": "+s.q+"\n  Answer: "+(s.ans||"(none)"); }).join("\n\n");
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(function(){ toast("Plan copied."); }, function(){ toast("Copy blocked in this frame — the plan is on screen to copy manually."); });
+    else toast("Copy not available in this frame — the plan is on screen.");
+  });
   $("hamburger").addEventListener("click", function(){ $("sidebar").classList.add("open"); $("backdrop").classList.add("show"); });
   $("sideToggle").addEventListener("click", function(){
     if (window.innerWidth <= 900){ $("sidebar").classList.toggle("open"); $("backdrop").classList.toggle("show", $("sidebar").classList.contains("open")); }
