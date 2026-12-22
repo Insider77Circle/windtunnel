@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 470" font-family="Helvetica, Arial, sans-serif">
+  <rect x="0" y="0" width="1120" height="470" fill="#ffffff"/>
+  <text x="560" y="42" text-anchor="middle" font-size="24" font-weight="bold" fill="#111827">Anatomy of a module — an idea, declared as data</text>
+
+  <!-- module card -->
+  <rect x="30" y="80" width="330" height="300" rx="12" fill="#f5f3ff" stroke="#7c3aed" stroke-width="2"/>
+  <text x="55" y="118" font-size="17" font-weight="bold" fill="#4c1d95">MODULE CARD</text>
+  <text x="55" y="152" font-size="14" fill="#111827"><tspan font-weight="bold">Name</tspan> — what the idea is called</text>
+  <text x="55" y="182" font-size="14" fill="#111827"><tspan font-weight="bold">Type</tspan> — worker intent · agent ·</text>
+  <text x="75" y="202" font-size="14" fill="#111827">interception rule · UI panel ·</text>
+  <text x="75" y="222" font-size="14" fill="#111827">traffic behavior</text>
+  <text x="55" y="252" font-size="14" fill="#111827"><tspan font-weight="bold">Hook point</tspan> — where in the run it acts</text>
+  <text x="55" y="282" font-size="14" fill="#111827"><tspan font-weight="bold">Description</tspan> — plain language,</text>
+  <text x="75" y="302" font-size="14" fill="#111827">what it does and why</text>
+  <text x="55" y="332" font-size="14" fill="#111827"><tspan font-weight="bold">Effect lines (2–4)</tspan> — the scripted</text>
+  <text x="75" y="352" font-size="14" fill="#111827">events it produces when it fires</text>
+
+  <!-- timeline -->
+  <text x="730" y="105" text-anchor="middle" font-size="15" font-weight="bold" fill="#374151">THE ENGAGEMENT TIMELINE</text>
+  <g>
+    <rect x="430" y="130" width="118" height="54" rx="10" fill="#f9fafb" stroke="#9ca3af" stroke-width="1.5"/>
+    <text x="489" y="163" text-anchor="middle" font-size="14" fill="#111827">Recon</text>
+    <rect x="560" y="130" width="118" height="54" rx="10" fill="#ede9fe" stroke="#7c3aed" stroke-width="2"/>
+    <text x="619" y="163" text-anchor="middle" font-size="14" font-weight="bold" fill="#4c1d95">Enumeration</text>
+    <rect x="690" y="130" width="118" height="54" rx="10" fill="#f9fafb" stroke="#9ca3af" stroke-width="1.5"/>
+    <text x="749" y="156" text-anchor="middle" font-size="14" fill="#111827">Exploitation</text>
+    <text x="749" y="174" text-anchor="middle" font-size="14" fill="#111827">path</text>
+    <rect x="820" y="130" width="118" height="54" rx="10" fill="#f9fafb" stroke="#9ca3af" stroke-width="1.5"/>
+    <text x="879" y="163" text-anchor="middle" font-size="14" fill="#111827">Post-access</text>
+    <rect x="950" y="130" width="118" height="54" rx="10" fill="#f9fafb" stroke="#9ca3af" stroke-width="1.5"/>
+    <text x="1009" y="163" text-anchor="middle" font-size="14" fill="#111827">Reporting</text>
+  </g>
+  <path d="M360 200 C 400 200, 560 215, 612 192" stroke="#7c3aed" stroke-width="2" fill="none" marker-end="url(#arr2)"/>
+  <text x="470" y="240" font-size="13" fill="#6b7280">effects inject at the hook point,</text>
+  <text x="470" y="258" font-size="13" fill="#6b7280">badged with the module's name</text>
+
+  <!-- effects -->
+  <text x="730" y="310" text-anchor="middle" font-size="15" font-weight="bold" fill="#374151">WHAT THE OPERATOR SEES</text>
+  <g font-size="13.5" fill="#111827">
+    <rect x="430" y="330" width="200" height="40" rx="8" fill="#ffffff" stroke="#d1d5db"/>
+    <text x="445" y="355">a new worker intent in the list</text>
+    <rect x="645" y="330" width="200" height="40" rx="8" fill="#ffffff" stroke="#d1d5db"/>
+    <text x="660" y="355">a new voice in the agent chat</text>
+    <rect x="860" y="330" width="200" height="40" rx="8" fill="#ffffff" stroke="#d1d5db"/>
+    <text x="875" y="355">a finding on the board</text>
+    <rect x="430" y="385" width="200" height="40" rx="8" fill="#ffffff" stroke="#d1d5db"/>
+    <text x="445" y="410">a panel on the task view</text>
+    <rect x="645" y="385" width="315" height="40" rx="8" fill="#fff7ed" stroke="#ea580c"/>
+    <text x="660" y="410">an approval gate that stops the run for a human</text>
+  </g>
+
+  <defs>
+    <marker id="arr2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#7c3aed"/>
+    </marker>
+  </defs>
+</svg>
