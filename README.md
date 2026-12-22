@@ -68,6 +68,16 @@ Add your own from the Modules page: fill in the card, arm it, re-run.
 
 <img src="media/modules.png" alt="The Modules page, with the Decoy Detector armed and its effect lines shown" width="900">
 
+## The Cross-Examiner
+
+The console also ships a **Red Team Q/A critic** — a built-in section whose only job is to ask hard questions.
+
+Paste any framework output into it and hit **Interrogate**. The critic reads what is actually in the text and fires the questions that content has to answer: a shell in the output draws egress, logging and abort questions; a scan draws provenance and detection-surface questions; credentials draw lockout and handling questions. Three core questions ride on every output — **abort criteria, blind spot, reversibility** — because those are the ones producers skip on their own work.
+
+Each question takes an answer, and the answers are graded as you type: plan-ready, or **HELD**. Flip the **Action Plan Compiler** toggle and the answers compile into a numbered, step-by-step action plan in which **every step cites the question that produced it** — and a weak or vague answer never becomes a command. It lands in the plan marked HELD, with the reason.
+
+Like everything in the tunnel, the critic is a rehearsal instrument: scripted question banks, declared effects, nothing executes. Its premise is the one the rest of the console is built on — the producer of a plan is structurally unable to see the skip in it, so the asking has to come from something that never produced it.
+
 ## What it is not
 
 <img src="diagrams/diagram3-twin-vs-real.svg" alt="Replicated: the observable surface. Absent: engine, tools, traffic, live targets" width="900">
