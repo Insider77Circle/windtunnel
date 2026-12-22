@@ -30,7 +30,7 @@ Describe the idea as a **module** (data, not code), arm it, and play the engagem
 
 A module that does nothing in the tunnel was never going to work against the real thing. And the honest limit runs the other way too: **a rehearsal is not validation.** An idea that survives the mock still has to survive its falsifier against the real system, in a lab, under whatever rules govern that work.
 
-**Watch:** a 60-second tour of the console in action — [the demo video on LinkedIn](https://www.linkedin.com/posts/darryl-mcdaniel-jr-80226358_aisecurity-cybersecurity-redteam-ugcPost-7541139241632727041-bQQa/), and the write-up, [WINDTUNNEL: Test the Idea Before You Build It](https://www.linkedin.com/pulse/windtunnel-test-idea-before-you-build-redblog-g7hse/).
+**Watch:** a 60-second tour of the console in action — [the demo video on LinkedIn](https://www.linkedin.com/posts/darryl-mcdaniel-jr-80226358_aisecurity-cybersecurity-redteam-ugcPost-7541139241632727041-bQQa/), and the write-up, [WINDTUNNEL: Test the Idea Before You Build It](https://www.linkedin.com/pulse/windtunnel-test-idea-before-you-build-redblog-g7hse/) — also cross-posted on [dev.to](https://dev.to/mr_d_59/windtunnel-test-the-idea-before-you-build-it-plp).
 
 ## Run it
 
