@@ -32,6 +32,21 @@ A module that does nothing in the tunnel was never going to work against the rea
 
 **Watch:** a 60-second tour of the console in action — [the demo video on LinkedIn](https://www.linkedin.com/posts/darryl-mcdaniel-jr-80226358_aisecurity-cybersecurity-redteam-ugcPost-7541139241632727041-bQQa/), and the write-up, [WINDTUNNEL: Test the Idea Before You Build It](https://www.linkedin.com/pulse/windtunnel-test-idea-before-you-build-redblog-g7hse/) — also cross-posted on [dev.to](https://dev.to/mr_d_59/windtunnel-test-the-idea-before-you-build-it-plp).
 
+## ARTEX vs this Twin
+
+| | ARTEX | WINDTUNNEL (this repo) |
+|---|---|---|
+| What it is | Autonomous penetration-testing framework with an operator console | Mock of that console + scripted scenario player |
+| Execution | Real agent activity against targets | Scripted fictional estate; nothing executes |
+| Ideas | Built as code, then run | Declared as module data, armed, A/B-compared in simulation |
+| Verdict | A run proves what happened | A rehearsal only prices the idea — it is not validation |
+
+**Part of a defensive-research set:** [REVENANT](https://github.com/Insider77Circle/REVENANT)
+(governed learning layer over the ARTEX ecosystem) ·
+[DECEPTICON TWIN](https://github.com/Insider77Circle/decepticon-twin) (mock Decepticon console).
+These frameworks are studied to build better defensive products that detect
+and block this class of tooling.
+
 ## Run it
 
 - **In the browser:** open the live page — **https://insider77circle.github.io/windtunnel/**
