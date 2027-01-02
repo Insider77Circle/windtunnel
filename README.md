@@ -43,7 +43,7 @@ A module that does nothing in the tunnel was never going to work against the rea
 
 **Part of a defensive-research set:** [REVENANT](https://github.com/Insider77Circle/REVENANT)
 (governed learning layer over the ARTEX ecosystem) ·
-[DECEPTICON TWIN](https://github.com/Insider77Circle/decepticon-twin) (mock Decepticon console).
+[TWINDECK](https://github.com/Insider77Circle/twindeck) (mock operator console, inspired by Decepticon; independent project, not affiliated with or endorsed by Bitter Security).
 These frameworks are studied to build better defensive products that detect
 and block this class of tooling.
 
